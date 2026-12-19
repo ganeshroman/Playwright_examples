@@ -1,0 +1,13 @@
+{
+  "name": "test_one",
+  "version": "1.0.0",
+  "main": "test_first.js",
+  "scripts": {},
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.33.0",
+    "@types/node": "^26.6.12"
+  }
+}
