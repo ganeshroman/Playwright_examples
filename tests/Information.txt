@@ -1,0 +1,110 @@
+Official site
+Playwright.dev 
+
+Older version of Nodejs
+https://nodejs.org/en/download/archive/v18.20.8
+
+Visual studio code older version (1.83.1)
+https://visual-studio-code.macupdate.com/app/mac/54025/visual-studio-code/old-versions
+
+Older version of playwright
+Create and select folder in visual studio
+Install from visual studio pallete - “Playwright”
+npm init playwright@latest --yes -- --quiet --browser=chromium --browser=firefox --browser=webkit --lang=js --gha
+
+npm install -D @playwright/test@1.33.0 
+npx playwright install
+
+
+Initialize the nodejs project
+npm init  
+
+* Install nodejs
+* Install Visual Studio Code
+* Install plugin of Visual Studio Code
+npm init -y 
+npx playwright test tests/example.spec.js
+
+
+Show console on chrome browser Fn+f12
+
+=> npx playwright test (Run all test inside project)
+=> npx playwright show-report (To see result pass/fail) 
+
+npx playwright install chromium --no-shell (skip headless mode)
+npx playwright test —workers 3 (To parallel execution of test)
+npx playwright test ./tests/example.spec.js (To run test in example.js file)
+npx playwright test example (Run all that matches example)
+npx playwright test -g “homepage has Playwright in title”
+Npx	playwright test —project chromium (Selective browser i.e chrome)
+npx playwright test —headed (Run test in browser visible mode -headed)
+npx playwright test —debug (Step by step debug mode)
+
+* To run simple nodejs file and functions
+node tests/my_first.specs.js 
+
+
+
+2. Create a Repository on GitHub
+1. Log into GitHub and click New to create a repository.
+2. 
+3. Name your repository (e.g., playwright-e2e-tests).
+4. 
+5. Leave "Add a README file" and ".gitignore" unchecked so you can cleanly push your existing local project without merge conflicts.
+6. 
+7. Click Create repository and copy the HTTPS repository URL.
+
+.gitIgnore file text
+node_modules/ 
+/test-results/ 
+/playwright-report/ 
+/blob-report/ 
+/playwright/.cache/
+
+
+# 1. Initialize Git and set the default branch to main 
+git init -b main 
+# 2. Stage all your project files 
+git add . 
+# 3. Commit the files locally 
+git commit -m "Initial Playwright setup" 
+# 4. Link your local folder to the GitHub repository (replace with your URL) 
+git remote add origin https://github.com 
+# 5. Push your code to GitHub 
+git push -u origin main
+
+* Codegen record test
+1. Open terminal and run codegen npx playwright codegen google.com saucedemo.com
+2. Run all test 
+3. Copy code from playwright_inspector
+4. Paste in visual studio with new file name
+5. npx playwright test tests/recorded_sauce.spec.js --project chromium
+6.  --headed
+7. Npx playwright codegen —help
+8. N
+
+Npx playwright codegen saucedemo.com —browser firefox
+npx playwright codegen saucedemo.com —browser firefox —target javascript -o tests/recorded2.specs.js
+
+
+Npx playwright codegen —viewport-size=800,600 —browser firefox
+npx playwright codegen —device=“iPhone 11”
+npx playwright codegen —color-scheme=dark playwright.dev
+ npx playwright codegen —help
+
+* Trace Viewer
+1. Open config file and set trace:’on-first-retry’ or “off” or “on” or “retain-on-failure”
+2. Set retries:1 (At least one 1 retry)
+3. Set timeout: 10* 1000 (30*1000)and timeout: 3000 (5000)
+4. npx playwright test ./tests/recorded_sauce.spec.js --headed --project chromium
+5. On failure of the test there will be trace.zip file under the test result folder.
+6. View Trace 
+npx playwright show-trace trace.zip 
+
+
+Run file
+npx playwright test ./tests/example_trace.spec.js --project chromium --headed
+
+To see traces 
+npx playwright show-trace ./test1_trace.zip 
+Or trace.playwright.dev
