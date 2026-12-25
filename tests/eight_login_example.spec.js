@@ -45,6 +45,7 @@ test.only('Demo Login Test 3', async ({ page }) => {
   
   await page.pause();
 
+  //await page.waitForURL('https://admin-demo.nopcommerce.com/login')
   await page.getByLabel('Email:').click();
   await page.getByLabel('Email:').press('Meta+a');
   await page.getByLabel('Email:').fill('admin@yourstore.com');
@@ -59,7 +60,6 @@ test.only('Demo Login Test 3', async ({ page }) => {
 
 
 /*
-npx playwright test ./tests/eight_login_example.spec.js --project chromiu
-m --headed
+npx playwright test ./tests/eight_login_example.spec.js --project firefox --headed
 
 */
