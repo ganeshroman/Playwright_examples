@@ -1,68 +1,56 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
 
-test('Hooks and Groups Login demo', async ({ page }) => {
 
-    await page.goto('https://www.saucedemo.com/');
-    //await page.pause();
-
-    await page.locator('[data-test="username"]').click();
-    await page.locator('[data-test="username"]').fill('standard_user');
-    await page.locator('[data-test="username"]').press('Tab');
-    await page.locator('[data-test="password"]').fill('secret_sauce');
-    await page.locator('[data-test="login-button"]').click();
-    await page.waitForURL('https://www.saucedemo.com/inventory.html');
-
-    await page.close();
+test.describe('All my tests', async () => {
 
 
-});
+    test.beforeEach(async ({ page }) => {
 
-test('Hooks and Groups Homepage demo', async ({ page }) => {
+        await page.goto('https://www.saucedemo.com/');
+        //await page.pause();
 
-    await page.goto('https://www.saucedemo.com/');
-    //await page.pause();
+        await page.locator('[data-test="username"]').click();
+        await page.locator('[data-test="username"]').fill('standard_user');
+        await page.locator('[data-test="username"]').press('Tab');
+        await page.locator('[data-test="password"]').fill('secret_sauce');
+        await page.locator('[data-test="login-button"]').click();
+        await page.waitForURL('https://www.saucedemo.com/inventory.html');
 
-    await page.locator('[data-test="username"]').click();
-    await page.locator('[data-test="username"]').fill('standard_user');
-    await page.locator('[data-test="username"]').press('Tab');
-    await page.locator('[data-test="password"]').fill('secret_sauce');
-    await page.locator('[data-test="login-button"]').click();
-    await page.waitForURL('https://www.saucedemo.com/inventory.html');
-    //await page.pause();
+    });
 
-    await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-    await page.locator('[data-test="add-to-cart-sauce-labs-bike-light"]').click();
-    await page.getByText('Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Ap').click();
-    await page.locator('[data-test="item-1-title-link"]').click();
-    await page.locator('[data-test="add-to-cart"]').click();
+    test.afterAll(async ({ page }) => {
 
-    await page.close();
+        page.close();
+    });
+
+    test('Hooks and Groups Homepage demo', async ({ page }) => {
 
 
-});
+        await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+        await page.locator('[data-test="add-to-cart-sauce-labs-bike-light"]').click();
+        await page.getByText('Get your testing superhero on with the Sauce Labs bolt T-shirt. From American Ap').click();
+        await page.locator('[data-test="item-1-title-link"]').click();
+        await page.locator('[data-test="add-to-cart"]').click();
 
 
-test('Hooks and Groups logout demo', async ({ page }) => {
 
-    await page.goto('https://www.saucedemo.com/');
-    //await page.pause();
-
-    await page.locator('[data-test="username"]').click();
-    await page.locator('[data-test="username"]').fill('standard_user');
-    await page.locator('[data-test="username"]').press('Tab');
-    await page.locator('[data-test="password"]').fill('secret_sauce');
-    await page.locator('[data-test="login-button"]').click();
-    await page.waitForURL('https://www.saucedemo.com/inventory.html');
-    //await page.pause();
-
-    await page.getByRole('button', { name: 'Open Menu' }).click();
-    await page.locator('[data-test="logout-sidebar-link"]').click();
+    });
 
 
-    /*
-npx playwright test ./tests/eleven_hooks_demo.spec.js --project chromium --headed
+    test('Hooks and Groups logout demo', async ({ page }) => {
 
-*/
+
+
+        await page.getByRole('button', { name: 'Open Menu' }).click();
+        await page.locator('[data-test="logout-sidebar-link"]').click();
+
+
+        /*
+    npx playwright test ./tests/eleven_hooks_demo.spec.js --project chromium --headed
+    
+    */
+
+    });
 
 });
