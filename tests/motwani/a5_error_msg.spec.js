@@ -16,7 +16,7 @@ test("Verify error messages", async({page})=>{
     
     console.log("Error message is "+errorMessage);
     // expect(errorMessage.includes("Invalid")).toBeTruthy();
-    expect(errorMessage === "Invalid credentials").toBeTruthy();
+    expect(errorMessage === 'Invalid credentials').toBeTruthy();
     // showing failed actual Truty it must be passed
 
 
