@@ -108,3 +108,6 @@ npx playwright test ./tests/example_trace.spec.js --project chromium --headed
 To see traces 
 npx playwright show-trace ./test1_trace.zip 
 Or trace.playwright.dev
+
+Npx playwright test —ui 
+This will open UI view of playwright
