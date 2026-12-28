@@ -44,10 +44,10 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'],
-      viewport:{width:1920, height:1080},
-      screenshot:"on",
-      video:"on",
-      trace:"on"
+      //viewport:{width:1920, height:1080},
+      //screenshot:"on",
+      //video:"on",
+      //trace:"on"
     
     },
     },
