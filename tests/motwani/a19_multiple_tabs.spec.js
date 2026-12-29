@@ -15,6 +15,10 @@ test("Working with multiple tabs", async ({ browser }) => {
     await newPage1.waitForTimeout(2000);
     await newPage1.locator("(//input[@name='email'])[2]").fill("Ganesh@email.com");
     await newPage1.waitForTimeout(3000);
+    await newPage1.close();
+
+    await page.locator("#email1").fill("admin@email.com");
+    await page.waitForTimeout(3000);
 
 
 
