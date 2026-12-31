@@ -1,0 +1,20 @@
+Allure third party test report generator
+
+Installation
+1. npm i -D @playwright/test allure-playwright 
+or to specific version
+npm install -D @playwright/test@1.33.0 allure-playwright@3.0.0
+
+(sudo npm cache clean --force) if need to clean the cache dir
+
+2. mention the allure playwright report in config 
+or command line when testing
+
+npx playwright test --reporter=allure-playwright --headed (if not working this)
+
+
+3. allure generate my-allure-results -o allure-report --clean
+npx allure generate allure-results -o allure-report --clean
+
+4. To see allure-report
+npx allure open allure-report
